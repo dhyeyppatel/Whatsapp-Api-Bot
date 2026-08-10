@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WA Neon - Link Generator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-fixed": "#66ff8e",
+                        "surface-container-highest": "#353534",
+                        "tertiary-container": "#48c4ff",
+                        "primary-fixed-dim": "#3de273",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-fixed": "#00201c",
+                        "secondary-fixed-dim": "#72d8c8",
+                        "error-container": "#93000a",
+                        "primary-container": "#25d366",
+                        "on-secondary-fixed-variant": "#005047",
+                        "on-secondary-container": "#00302a",
+                        "inverse-surface": "#e5e2e1",
+                        "on-primary": "#003915",
+                        "surface": "#131313",
+                        "surface-variant": "#353534",
+                        "on-background": "#e5e2e1",
+                        "on-primary-fixed": "#002109",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#00344a",
+                        "surface-container": "#201f1f",
+                        "secondary-container": "#34a192",
+                        "on-surface-variant": "#bbcbb9",
+                        "outline": "#869584",
+                        "inverse-on-surface": "#313030",
+                        "tertiary": "#a1dbff",
+                        "outline-variant": "#3c4a3d",
+                        "secondary-fixed": "#8ff4e3",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0e0e0e",
+                        "tertiary-fixed": "#c4e7ff",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-primary-fixed-variant": "#005322",
+                        "secondary": "#72d8c8",
+                        "on-surface": "#e5e2e1",
+                        "surface-tint": "#3de273",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "surface-bright": "#3a3939",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-container": "#004f6c",
+                        "inverse-primary": "#006d2f",
+                        "on-primary-container": "#005523",
+                        "on-secondary": "#003731",
+                        "background": "#131313",
+                        "primary": "#4ff07f",
+                        "surface-dim": "#131313",
+                        "tertiary-fixed-dim": "#7cd0ff"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        unit: "8px",
+                        "margin-desktop": "48px",
+                        "margin-mobile": "16px",
+                        gutter: "24px",
+                        "container-max": "1440px"
+                    },
+                    fontFamily: {
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "title-md": ["20px", { lineHeight: "28px", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.1);
+        }
+        .btn-primary-neon {
+            background-color: #25d366;
+            color: #000;
+            transition: all 0.3s ease;
+        }
+        .btn-primary-neon:hover {
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+            transform: translateY(-2px);
+        }
+        .btn-primary-neon:active {
+            transform: translateY(0);
+        }
+        .input-dark {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e5e2e1;
+            transition: all 0.3s ease;
+        }
+        .input-dark:focus {
+            border-color: #4ff07f;
+            box-shadow: inset 0 0 10px rgba(79, 240, 127, 0.1);
+            outline: none;
+        }
+        .hidden-result {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .show-result {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-sm relative overflow-x-hidden">
+<!-- Background Shader -->
+<div class="fixed inset-0 z-0 pointer-events-none">
+<!-- STITCH_SHADER_START:ANIMATION_3 class="absolute inset-0 w-full h-full" -->
+<div class="absolute inset-0 w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_3');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Create a slow, pulsing neon green and dark purple gradient
+    float noise = sin(uv.x * 3.0 + u_time * 0.2) * cos(uv.y * 2.0 - u_time * 0.3);
+    
+    vec3 color1 = vec3(0.03, 0.03, 0.03); // Deep Charcoal
+    vec3 color2 = vec3(0.145, 0.827, 0.4); // WhatsApp Green (#25D366)
+    vec3 color3 = vec3(0.05, 0.1, 0.08); // Dark Forest Green
+    
+    float mixFactor = smoothstep(-1.0, 1.0, noise + sin(u_time * 0.5) * 0.5);
+    vec3 finalColor = mix(color1, mix(color3, color2, uv.y), mixFactor);
+    
+    // Add subtle vignetting
+    float vignette = 1.0 - length(uv - 0.5) * 0.8;
+    
+    gl_FragColor = vec4(finalColor * vignette, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+</div>
+<!-- TopNavBar -->
+<nav class="bg-transparent w-full top-0 sticky backdrop-blur-xl bg-white/3 border-b border-white/10 flat no shadows z-50">
+<div class="flex justify-between items-center px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary-fixed">
+                WA Neon
+            </div>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Features</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="font-body-lg text-body-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Enterprise</a>
+</div>
+<button class="font-body-lg text-body-lg text-primary dark:text-primary-fixed hover:text-primary transition-colors scale-95 active:scale-90 transition-transform">
+                Login
+            </button>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop relative z-10">
+<div class="glass-panel rounded-xl w-full max-w-lg p-8 flex flex-col gap-8">
+<div class="text-center">
+<h1 class="font-display-lg text-display-lg text-on-background mb-2">Create Link</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Generate a precise WhatsApp deep link.</p>
+</div>
+<form class="flex flex-col gap-6" id="link-form">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Phone Number</label>
+<div class="flex rounded-lg overflow-hidden">
+<div class="bg-black/40 border border-white/10 border-r-0 px-4 flex items-center justify-center font-body-lg text-body-lg text-on-surface-variant">
+                            +
+                        </div>
+<input class="input-dark w-full px-4 py-3 font-body-lg text-body-lg rounded-r-lg" id="phone" placeholder="1234567890" required="" type="tel"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Custom Message</label>
+<textarea class="input-dark w-full px-4 py-3 rounded-lg font-body-lg text-body-lg resize-none" id="message" placeholder="I'm interested in your services..." rows="3"></textarea>
+</div>
+<button class="btn-primary-neon w-full py-4 rounded-lg font-title-md text-title-md flex items-center justify-center gap-2 mt-4" type="submit">
+<span class="material-symbols-outlined" data-icon="link" data-weight="fill" style="font-variation-settings: 'FILL' 1;">link</span>
+                    Generate Link
+                </button>
+</form>
+<div class="hidden-result flex flex-col gap-6 pt-6 border-t border-white/10 mt-2" id="result-section">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Generated URL</label>
+<input class="input-dark w-full px-4 py-3 rounded-lg font-body-sm text-body-sm opacity-80 cursor-default" id="generated-url" readonly="" type="text"/>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 py-3 rounded-lg border border-white/20 text-on-background font-title-md text-title-md hover:bg-white/5 transition-colors flex items-center justify-center gap-2" id="copy-btn" type="button">
+<span class="material-symbols-outlined" data-icon="content_copy">content_copy</span>
+                        Copy Link
+                    </button>
+<a class="flex-1 btn-primary-neon py-3 rounded-lg font-title-md text-title-md flex items-center justify-center gap-2 text-center" href="#" id="share-btn" target="_blank">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+                        Share
+                    </a>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-8 mt-auto border-t border-white/5 flat no shadows relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-4">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                © 2024 WA Neon Link. Built for precision.
+            </div>
+<div class="flex gap-6 items-center">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary-fixed transition-colors opacity-80 hover:opacity-100" href="#">Contact Support</a>
+</div>
+<div class="font-title-md text-title-md text-primary">
+                WA Neon
+            </div>
+</div>
+</footer>
+<script>
+        document.getElementById('link-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const phone = document.getElementById('phone').value.replace(/\D/g,'');
+            const message = encodeURIComponent(document.getElementById('message').value);
+            
+            if(!phone) return;
+            
+            let url = `https://wa.me/${phone}`;
+            if(message) {
+                url += `?text=${message}`;
+            }
+            
+            document.getElementById('generated-url').value = url;
+            document.getElementById('share-btn').href = url;
+            
+            const resultSection = document.getElementById('result-section');
+            resultSection.classList.remove('hidden-result');
+            // Small delay to allow display:block to apply before animating opacity
+            setTimeout(() => {
+                resultSection.classList.add('show-result');
+            }, 10);
+        });
+
+        document.getElementById('copy-btn').addEventListener('click', function() {
+            const urlInput = document.getElementById('generated-url');
+            urlInput.select();
+            document.execCommand('copy');
+            
+            const originalText = this.innerHTML;
+            this.innerHTML = '<span class="material-symbols-outlined">check</span> Copied!';
+            this.style.borderColor = '#4ff07f';
+            this.style.color = '#4ff07f';
+            
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.borderColor = '';
+                this.style.color = '';
+            }, 2000);
+        });
+    </script>
+</body></html>

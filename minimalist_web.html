@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DirectChat - WhatsApp Link Generator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#575e70",
+                    "on-tertiary-container": "#968065",
+                    "secondary": "#555f6d",
+                    "surface": "#f8f9fa",
+                    "secondary-fixed-dim": "#bdc7d8",
+                    "primary-container": "#141b2b",
+                    "inverse-surface": "#2e3132",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#3e4755",
+                    "secondary-container": "#d6e0f1",
+                    "surface-dim": "#d9dadb",
+                    "background": "#f8f9fa",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#191c1d",
+                    "on-error": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-surface": "#191c1d",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#c0c6db",
+                    "tertiary-fixed-dim": "#dcc2a4",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#121c28",
+                    "surface-variant": "#e1e3e4",
+                    "secondary-fixed": "#d9e3f4",
+                    "on-primary-fixed": "#141b2b",
+                    "surface-container-highest": "#e1e3e4",
+                    "primary": "#000000",
+                    "outline": "#76777d",
+                    "on-primary-container": "#7d8497",
+                    "tertiary-container": "#261906",
+                    "on-tertiary-fixed-variant": "#55442d",
+                    "tertiary-fixed": "#f9debf",
+                    "inverse-primary": "#c0c6db",
+                    "on-surface-variant": "#45464c",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#596372",
+                    "surface-container": "#edeeef",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-container-low": "#f3f4f5",
+                    "on-tertiary-fixed": "#261906",
+                    "tertiary": "#000000",
+                    "primary-fixed": "#dce2f7",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary-fixed-variant": "#404758",
+                    "outline-variant": "#c6c6cd"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "xl": "80px",
+                    "md": "24px",
+                    "sm": "12px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-md": ["30px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "caption": ["12px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .soft-shadow { box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.03); }
+        
+        /* Transition for result area */
+        #result-area {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(10px);
+        }
+        
+        #result-area.active {
+            max-height: 200px;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 32px;
+        }
+
+        /* Minimalist input focus styles */
+        .minimal-input:focus {
+            border-color: #111827 !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar Component -->
+<nav class="bg-surface dark:bg-surface-container-lowest w-full top-0 border-b border-outline-variant dark:border-outline">
+<div class="max-w-7xl mx-auto px-margin-desktop flex justify-between items-center h-20">
+<!-- Brand Logo -->
+<div class="text-headline-sm font-headline-sm font-bold text-primary dark:text-on-surface">
+                DirectChat
+            </div>
+<!-- Navigation Links -->
+<div class="hidden md:flex items-center gap-lg font-headline-sm text-headline-sm font-label-md text-label-md">
+<a class="text-primary dark:text-on-surface font-bold border-b-2 border-primary pb-1 cursor-pointer active:opacity-80" href="#">Generator</a>
+<a class="text-secondary dark:text-on-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200 cursor-pointer active:opacity-80" href="#">History</a>
+<a class="text-secondary dark:text-on-surface-variant hover:text-primary dark:hover:text-on-surface transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Pricing</a>
+</div>
+<!-- Trailing Action -->
+<div class="hidden md:block">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-md py-sm rounded-DEFAULT hover:bg-opacity-90 transition-all cursor-pointer active:opacity-80">
+                    Create Link
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center py-xl px-margin-mobile md:px-margin-desktop">
+<div class="w-full max-w-[540px]">
+<!-- Hero Header -->
+<div class="text-center mb-xl">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-sm">Generate Direct Link</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md mx-auto">Create a WhatsApp link to start a conversation without saving the contact.</p>
+</div>
+<!-- Main Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-[32px] md:p-[48px] soft-shadow relative z-10">
+<form class="space-y-md" id="generator-form">
+<!-- Phone Input -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-sm" for="phone">Phone Number</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-sm text-on-surface-variant material-symbols-outlined" style="font-size: 20px;">
+                                call
+                            </span>
+<input class="minimal-input block w-full pl-[40px] pr-sm py-[14px] border border-outline-variant rounded-DEFAULT bg-surface-bright text-body-md font-body-md placeholder-on-surface-variant transition-colors duration-200" id="phone" placeholder="+1 (555) 000-0000" required="" type="tel"/>
+</div>
+</div>
+<!-- Message Input -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-sm" for="message">Custom Message <span class="text-secondary font-caption text-caption ml-1 font-normal">(Optional)</span></label>
+<textarea class="minimal-input block w-full px-sm py-[14px] border border-outline-variant rounded-DEFAULT bg-surface-bright text-body-md font-body-md placeholder-on-surface-variant transition-colors duration-200 resize-none" id="message" placeholder="Hello, I'm interested in..." rows="3"></textarea>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-[#111827] text-white font-label-md text-label-md py-[16px] rounded-DEFAULT hover:-translate-y-[2px] transition-transform duration-300 shadow-[0_4px_12px_rgba(17,24,39,0.1)] hover:shadow-[0_8px_20px_rgba(17,24,39,0.15)] flex justify-center items-center gap-sm mt-lg" type="submit">
+<span class="material-symbols-outlined" style="font-size: 18px;">
+                            link
+                        </span>
+                        Generate Link
+                    </button>
+</form>
+<!-- Result Area -->
+<div class="border-t border-outline-variant pt-[32px]" id="result-area">
+<p class="font-label-md text-label-md text-on-surface mb-sm">Your Link</p>
+<div class="flex items-center gap-sm">
+<div class="flex-grow bg-surface-bright border border-outline-variant rounded-DEFAULT px-sm py-[14px] font-body-md text-body-md text-on-surface truncate" id="generated-link">
+                            wa.me/15550000000
+                        </div>
+</div>
+<div class="flex gap-sm mt-md">
+<button class="flex-1 bg-surface-container-lowest border border-outline-variant text-[#111827] font-label-md text-label-md py-[12px] rounded-DEFAULT hover:bg-surface-bright transition-colors flex justify-center items-center gap-xs" id="copy-btn">
+<span class="material-symbols-outlined" style="font-size: 16px;">content_copy</span>
+                            Copy
+                        </button>
+<a class="flex-1 bg-surface-container-lowest border border-outline-variant text-[#111827] font-label-md text-label-md py-[12px] rounded-DEFAULT hover:bg-surface-bright transition-colors flex justify-center items-center gap-xs text-center" href="#" id="open-link-btn" target="_blank">
+<span class="material-symbols-outlined" style="font-size: 16px;">open_in_new</span>
+                            Open
+                        </a>
+</div>
+</div>
+</div>
+<!-- Ambient decoration -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#f9fafb] rounded-full blur-[100px] -z-10 pointer-events-none opacity-50"></div>
+</div>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-container-low dark:bg-surface-container-highest w-full bottom-0 border-t border-outline-variant dark:border-outline mt-auto">
+<div class="max-w-7xl mx-auto px-margin-desktop py-md flex flex-col md:flex-row justify-between items-center gap-sm">
+<div class="font-label-md text-label-md font-bold text-secondary dark:text-on-secondary-fixed-variant">
+                DirectChat
+            </div>
+<div class="font-caption text-caption text-secondary dark:text-on-secondary-fixed-variant flex items-center gap-md">
+<a class="hover:underline transition-all cursor-pointer" href="#">Privacy Policy</a>
+<a class="hover:underline transition-all cursor-pointer" href="#">Terms of Service</a>
+<a class="hover:underline transition-all cursor-pointer" href="#">Contact</a>
+</div>
+<div class="font-caption text-caption text-secondary dark:text-on-secondary-fixed-variant">
+                © 2024 DirectChat. All rights reserved.
+            </div>
+</div>
+</footer>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('generator-form');
+            const resultArea = document.getElementById('result-area');
+            const generatedLinkEl = document.getElementById('generated-link');
+            const phoneInput = document.getElementById('phone');
+            const messageInput = document.getElementById('message');
+            const copyBtn = document.getElementById('copy-btn');
+            const openLinkBtn = document.getElementById('open-link-btn');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Clean phone number (strip non-digits)
+                const phoneVal = phoneInput.value.replace(/\D/g, '');
+                if(!phoneVal) return;
+
+                let link = `https://wa.me/${phoneVal}`;
+                
+                // Add message if exists
+                const msgVal = messageInput.value.trim();
+                if(msgVal) {
+                    link += `?text=${encodeURIComponent(msgVal)}`;
+                }
+
+                // Update UI
+                generatedLinkEl.textContent = link;
+                openLinkBtn.href = link;
+                resultArea.classList.add('active');
+            });
+
+            copyBtn.addEventListener('click', () => {
+                const linkText = generatedLinkEl.textContent;
+                navigator.clipboard.writeText(linkText).then(() => {
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<span class="material-symbols-outlined" style="font-size: 16px;">check</span> Copied';
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                    }, 2000);
+                });
+            });
+        });
+    </script>
+</body></html>

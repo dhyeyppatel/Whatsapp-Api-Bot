@@ -29,9 +29,8 @@ if (typeof user !== "undefined" && user.username) {
 
 txt = Libs.utils.formatString(txt, 
     mention, 
-    "https://t.me/dhyeye", 
     "https://t.me/commonthread", 
-    "https://t.me/commonthread"
+    "https://t.me/dhyeye"
 );
 
 var buttons = [
