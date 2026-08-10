@@ -1,0 +1,9 @@
+venv
+.idea
+config.ini
+*session
+*journal
+ __pycache__
+
+users.json
+uses.txt
