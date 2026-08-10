@@ -9,10 +9,21 @@
   aliases: 
 CMD*/
 
-let lang = request.from.language_code;
+let lang = "en";
+if (typeof user !== "undefined" && user.language_code) {
+    lang = user.language_code;
+} else if (typeof request !== "undefined" && request.from && request.from.language_code) {
+    lang = request.from.language_code;
+}
 let txt = Libs.strings.get("start_msg", lang);
-let mention = "@" + request.from.username;
-if (!request.from.username) {
+let mention = "User";
+if (typeof user !== "undefined" && user.username) {
+    mention = "@" + user.username;
+} else if (typeof user !== "undefined" && user.first_name) {
+    mention = user.first_name;
+} else if (typeof request !== "undefined" && request.from && request.from.username) {
+    mention = "@" + request.from.username;
+} else if (typeof request !== "undefined" && request.from && request.from.first_name) {
     mention = request.from.first_name;
 }
 

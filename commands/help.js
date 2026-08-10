@@ -9,7 +9,12 @@
   aliases: 
 CMD*/
 
-let lang = request.from.language_code;
+let lang = "en";
+if (typeof user !== "undefined" && user.language_code) {
+    lang = user.language_code;
+} else if (typeof request !== "undefined" && request.from && request.from.language_code) {
+    lang = request.from.language_code;
+}
 let txt = Libs.strings.get("help_msg", lang);
 
 let buttons = [

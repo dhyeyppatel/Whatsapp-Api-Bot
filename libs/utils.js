@@ -6,8 +6,10 @@ function createUrl(phone, text) {
     return "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
 }
 
-function formatString(str, ...args) {
-    let i = 0;
+function formatString() {
+    var str = arguments[0];
+    var i = 1;
+    var args = arguments;
     return str.replace(/{}/g, function () {
         return typeof args[i] != 'undefined' ? args[i++] : '{}';
     });

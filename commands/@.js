@@ -9,17 +9,21 @@
   aliases: 
 CMD*/
 
-let lang = request.from.language_code;
-
+let lang = "en";
+if (typeof user !== "undefined" && user.language_code) {
+    lang = user.language_code;
+} else if (typeof request !== "undefined" && request.from && request.from.language_code) {
+    lang = request.from.language_code;
+}
 // 1. Handle Inline Queries
 if (request.inline_query) {
     let query = request.inline_query.query;
-    let valid_re = /^(?<number>[0-9+]{10,16}) (?<text>.*)/;
+    let valid_re = /^([0-9+]{10,16}) (.*)/;
     let match = query.match(valid_re);
 
     if (match) {
-        let number = match.groups.number;
-        let text = match.groups.text;
+        let number = match[1];
+        let text = match[2];
         let url = Libs.utils.createUrl(number, text);
         let title = number + " • " + text;
         
