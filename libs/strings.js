@@ -1,4 +1,4 @@
-let strings = {
+var strings = {
     "ask_replay": {
         "en": "✍️ Reply to the phone-number-message with your text",
         "it": "✍️ Rispondi al messaggio del numero di telefono con il tuo testo",
@@ -103,7 +103,7 @@ let strings = {
 };
 
 function get(msg_to_rpl, lang_client) {
-    let msg = strings[msg_to_rpl];
+    var msg = strings[msg_to_rpl];
     if (!msg) return "";
     if (lang_client && msg[lang_client]) {
         return msg[lang_client];

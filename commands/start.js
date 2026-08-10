@@ -9,14 +9,14 @@
   aliases: 
 CMD*/
 
-let lang = "en";
+var lang = "en";
 if (typeof user !== "undefined" && user.language_code) {
     lang = user.language_code;
 } else if (typeof request !== "undefined" && request.from && request.from.language_code) {
     lang = request.from.language_code;
 }
-let txt = Libs.strings.get("start_msg", lang);
-let mention = "User";
+var txt = Libs.strings.get("start_msg", lang);
+var mention = "User";
 if (typeof user !== "undefined" && user.username) {
     mention = "@" + user.username;
 } else if (typeof user !== "undefined" && user.first_name) {
@@ -34,7 +34,7 @@ txt = Libs.utils.formatString(txt,
     "https://t.me/commonthread"
 );
 
-let buttons = [
+var buttons = [
     [
         { text: Libs.strings.get("repo", lang), url: Libs.strings.get("url_repo", lang) },
         { text: Libs.strings.get("inline_btn", lang), switch_inline_query_current_chat: "" }
